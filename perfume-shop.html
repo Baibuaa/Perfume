@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>เมล็ดหมอก | น้ำหอม 3 กลิ่น</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+Thai:wght@500;700&family=Sarabun:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef2f1;--surface:#fff;--ink:#1e2a3a;--muted:#5b6b78;--line:#d3dcdb;--accent:#c9822b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14202a;--surface:#1c2b37;--ink:#eaf0f0;--muted:#9fb0ba;--line:#2f4352}}
+:root[data-theme="dark"]{--bg:#14202a;--surface:#1c2b37;--ink:#eaf0f0;--muted:#9fb0ba;--line:#2f4352}
+html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 "Sarabun",system-ui,sans-serif}
+h1,h2,h3{font-family:"Noto Serif Thai",Georgia,serif;line-height:1.3;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-family:"Noto Serif Thai",serif;font-weight:700;font-size:1.25rem}
+.cartbtn{background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:8px 18px;font-weight:600}
+.hero{padding:40px 0 28px;max-width:620px}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem)}
+.hero p{color:var(--muted);margin:14px 0 0}
+.picker{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 18px}
+.chip{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:10px 16px;display:flex;gap:10px;align-items:center;font-weight:600}
+.chip i{width:14px;height:14px;border-radius:50%;display:inline-block}
+.chip[aria-pressed="true"]{border-color:var(--c)}
+.detail{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;margin-bottom:40px}
+@media (max-width:760px){.detail{grid-template-columns:1fr;padding:20px}}
+.stage{border-radius:14px;display:grid;place-items:center;min-height:320px;background:color-mix(in srgb,var(--c) 18%,var(--surface))}
+.stage svg{width:150px;height:auto}
+.info h2{font-size:1.9rem}
+.tag{color:var(--muted);margin:4px 0 14px}
+.notes{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 18px}
+.notes dt{font-weight:600}.notes dd{margin:0;color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.row b{min-width:60px}
+.size{border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:6px 16px}
+.size[aria-pressed="true"]{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent)}
+.qty{display:inline-flex;align-items:center;border:2px solid var(--line);border-radius:10px}
+.qty button{border:0;background:none;color:var(--ink);width:38px;height:38px;font-size:1.2rem}
+.qty span{min-width:30px;text-align:center}
+.price{font-family:"Noto Serif Thai",serif;font-size:1.7rem;font-weight:700;margin:16px 0}
+.add{width:100%;border:0;border-radius:12px;padding:14px;background:var(--c);color:#fff;font-weight:600;font-size:1.05rem;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.perks{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:.92rem;margin-top:14px}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--surface);border-left:1px solid var(--line);padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column;z-index:20}
+aside.open{transform:none}
+aside header{padding:0 0 12px;border-bottom:1px solid var(--line)}
+.items{flex:1;overflow:auto;padding:10px 0}
+.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item small{color:var(--muted);display:block}
+.item button{border:0;background:none;color:var(--muted);text-decoration:underline;padding:0}
+.total{display:flex;justify-content:space-between;font-weight:600;font-size:1.15rem;padding:12px 0}
+.empty{color:var(--muted);padding:20px 0}
+#toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+footer{color:var(--muted);text-align:center;padding:10px 0 40px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><div class="logo">เมล็ดหมอก</div><button class="cartbtn" id="openCart">ตะกร้า (<span id="count">0</span>)</button></header>
+  <section class="hero">
+    <h1>น้ำหอมสามกลิ่น สำหรับสามช่วงเวลาของวัน</h1>
+    <p>เลือกกลิ่นที่ชอบ เลือกขนาด แล้วใส่ตะกร้าได้เลย จัดส่งทั่วประเทศ</p>
+  </section>
+  <div class="picker" id="picker" role="group" aria-label="เลือกกลิ่น"></div>
+  <section class="detail" id="detail" aria-live="polite"></section>
+  <footer>© เมล็ดหมอก · สั่งซื้อทางไลน์หรือโทรหาเรา (ใส่ช่องทางติดต่อของคุณที่นี่)</footer>
+</div>
+
+<aside id="cart" aria-label="ตะกร้าสินค้า">
+  <header><h3>ตะกร้าของคุณ</h3><button class="cartbtn" id="closeCart">ปิด</button></header>
+  <div class="items" id="items"></div>
+  <div class="total"><span>รวมทั้งหมด</span><span id="total">฿0</span></div>
+  <button class="add" id="checkout" style="--c:#1e2a3a">สั่งซื้อ</button>
+</aside>
+<div id="toast" role="status"></div>
+
+<script>
+var P=[
+{id:"amber",name:"อำพันยามเย็น",tag:"อบอุ่น หวานนุ่ม สำหรับช่วงเย็น",c:"#a8651a",top:"ส้มแมนดาริน, พริกไทยชมพู",heart:"อำพัน, ดอกส้ม",base:"วานิลลา, ไม้จันทน์",p:{30:790,50:1190}},
+{id:"rose",name:"กุหลาบเช้า",tag:"สดใส นุ่มนวล สำหรับช่วงเช้า",c:"#b8466a",top:"ลิ้นจี่, ไวโอเล็ต",heart:"กุหลาบ, พีโอนี",base:"มัสก์ขาว, ซีดาร์",p:{30:850,50:1290}},
+{id:"sea",name:"ลมทะเล",tag:"เย็น สะอาด สำหรับช่วงบ่าย",c:"#23807a",top:"เลมอน, สาหร่ายทะเล",heart:"เกลือทะเล, เสจ",base:"ไม้ driftwood, แอมบรอกซ์",p:{30:750,50:1150}}
+];
+var cur=P[0],size=30,qty=1,cart=[];
+try{var s=localStorage.getItem("cart");if(s)cart=JSON.parse(s)||[]}catch(e){}
+var $=function(i){return document.getElementById(i)};
+var money=function(n){return "฿"+n.toLocaleString("th-TH")};
+function bottle(c){return '<svg viewBox="0 0 120 200" aria-hidden="true"><rect x="46" y="8" width="28" height="22" rx="4" fill="'+c+'"/><rect x="52" y="30" width="16" height="12" fill="#9aa8b0"/><rect x="14" y="42" width="92" height="140" rx="18" fill="#fff" fill-opacity=".7" stroke="'+c+'" stroke-width="3"/><rect x="22" y="104" width="76" height="70" rx="10" fill="'+c+'" fill-opacity=".75"/><rect x="34" y="62" width="52" height="26" rx="4" fill="none" stroke="'+c+'" stroke-width="2"/></svg>'}
+function save(){try{localStorage.setItem("cart",JSON.stringify(cart))}catch(e){}}
+function renderPicker(){
+  $("picker").innerHTML=P.map(function(x){return '<button class="chip" style="--c:'+x.c+'" data-id="'+x.id+'" aria-pressed="'+(x.id===cur.id)+'"><i style="background:'+x.c+'"></i>'+x.name+'</button>'}).join("");
+}
+function renderDetail(){
+  $("detail").style.setProperty("--c",cur.c);
+  $("detail").innerHTML='<div class="stage">'+bottle(cur.c)+'</div><div class="info"><h2>'+cur.name+'</h2><p class="tag">'+cur.tag+'</p>'
+  +'<dl class="notes"><dt>กลิ่นต้น</dt><dd>'+cur.top+'</dd><dt>กลิ่นกลาง</dt><dd>'+cur.heart+'</dd><dt>กลิ่นปลาย</dt><dd>'+cur.base+'</dd></dl>'
+  +'<div class="row"><b>ขนาด</b>'+[30,50].map(function(z){return '<button class="size" data-size="'+z+'" aria-pressed="'+(z===size)+'">'+z+' มล.</button>'}).join("")+'</div>'
+  +'<div class="row"><b>จำนวน</b><div class="qty"><button data-q="-1" aria-label="ลดจำนวน">−</button><span>'+qty+'</span><button data-q="1" aria-label="เพิ่มจำนวน">+</button></div></div>'
+  +'<div class="price">'+money(cur.p[size]*qty)+'</div><button class="add" id="add">ใส่ตะกร้า</button>'
+  +'<div class="perks"><span>ส่งฟรีเมื่อซื้อครบ 1,500 บาท</span><span>แกะลองกลิ่นได้ในกล่อง</span></div></div>';
+}
+function renderCart(){
+  var n=0,t=0;
+  cart.forEach(function(i){n+=i.qty;t+=i.price*i.qty});
+  $("count").textContent=n;$("total").textContent=money(t);
+  $("items").innerHTML=cart.length?cart.map(function(i,k){return '<div class="item"><div>'+i.name+'<small>'+i.size+' มล. × '+i.qty+'</small><button data-rm="'+k+'">ลบ</button></div><div>'+money(i.price*i.qty)+'</div></div>'}).join(""):'<p class="empty">ยังไม่มีสินค้า เลือกกลิ่นที่ชอบแล้วกด “ใส่ตะกร้า”</p>';
+}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");setTimeout(function(){t.classList.remove("show")},1800)}
+$("picker").onclick=function(e){var b=e.target.closest("[data-id]");if(!b)return;cur=P.filter(function(x){return x.id===b.dataset.id})[0];qty=1;renderPicker();renderDetail()};
+$("detail").onclick=function(e){
+  var z=e.target.closest("[data-size]"),q=e.target.closest("[data-q]");
+  if(z){size=+z.dataset.size;renderDetail()}
+  else if(q){qty=Math.max(1,Math.min(10,qty+ +q.dataset.q));renderDetail()}
+  else if(e.target.id==="add"){
+    var f=cart.filter(function(i){return i.id===cur.id&&i.size===size})[0];
+    if(f)f.qty+=qty;else cart.push({id:cur.id,name:cur.name,size:size,qty:qty,price:cur.p[size]});
+    save();renderCart();toast("ใส่ตะกร้าแล้ว")
+  }
+};
+$("items").onclick=function(e){var r=e.target.closest("[data-rm]");if(r){cart.splice(+r.dataset.rm,1);save();renderCart()}};
+$("openCart").onclick=function(){$("cart").classList.add("open")};
+$("closeCart").onclick=function(){$("cart").classList.remove("open")};
+$("checkout").onclick=function(){toast(cart.length?"ขอบคุณครับ เราจะติดต่อกลับเพื่อยืนยันคำสั่งซื้อ":"ตะกร้ายังว่างอยู่")};
+renderPicker();renderDetail();renderCart();
+</script>
+</body>
+</html>

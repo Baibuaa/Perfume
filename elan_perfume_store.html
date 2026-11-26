@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉLAN — Fragrance Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24221f;--muted:#77716a;--cream:#f7f4ee;--paper:#fffdfa;--line:#e8e1d7;--gold:#aa8756;--dark:#292720}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:'DM Sans','Noto Sans Thai',sans-serif}button,input{font:inherit}button{cursor:pointer}.topbar{background:#282720;color:#f8f4ec;text-align:center;padding:9px 12px;font-size:11px;letter-spacing:2px}.nav{height:78px;padding:0 6.5%;display:flex;align-items:center;justify-content:space-between;background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.logo{font-family:'Playfair Display',serif;font-size:27px;letter-spacing:4px}.logo small{display:block;text-align:center;font:9px 'DM Sans';letter-spacing:4px;color:var(--gold);margin-top:-2px}.navlinks{display:flex;gap:34px}.navlinks a{color:var(--ink);text-decoration:none;font-size:12px;letter-spacing:1.5px}.navlinks a:hover{color:var(--gold)}.navright{display:flex;gap:18px;align-items:center}.iconbtn{border:0;background:none;color:var(--ink);font-size:19px;position:relative}.count{position:absolute;right:-8px;top:-6px;background:var(--gold);color:white;border-radius:50%;font-size:9px;width:16px;height:16px;display:grid;place-items:center}.hero{min-height:500px;display:grid;grid-template-columns:1fr 1fr;background:#e9e2d7;overflow:hidden}.hero-copy{padding:90px 10% 80px 13%;display:flex;flex-direction:column;justify-content:center}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700}.hero h1{font:clamp(42px,5vw,68px)/1.08 'Playfair Display',serif;font-weight:500;margin:22px 0 18px;max-width:520px}.hero p{color:#686158;line-height:1.9;font-size:13px;max-width:430px}.cta{align-self:flex-start;background:var(--dark);color:white;border:1px solid var(--dark);padding:15px 28px;margin-top:22px;font-size:10px;letter-spacing:2px;text-decoration:none;transition:.2s}.cta:hover{background:transparent;color:var(--dark)}.hero-art{min-height:500px;position:relative;background:linear-gradient(135deg,#cfc2ae,#eee7dc);display:flex;align-items:center;justify-content:center}.hero-art:before{content:"";position:absolute;width:330px;height:390px;border:1px solid #ffffff80;border-radius:48% 48% 4px 4px;top:55px;left:50%;transform:translateX(-50%)}.hero-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;mix-blend-mode:multiply;opacity:.88}.hero-note{position:absolute;bottom:30px;right:35px;font:italic 14px 'Playfair Display';color:#655b4f}.section{padding:76px 7%}.section-head{text-align:center;margin-bottom:36px}.section-head .eyebrow{display:block}.section-head h2{font:38px 'Playfair Display';font-weight:500;margin:12px 0}.section-head p{font-size:12px;color:var(--muted)}.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.mood{height:175px;border:0;position:relative;overflow:hidden;text-align:left;padding:22px;color:white;background:#9a8871}.mood:nth-child(2){background:#b18c80}.mood:nth-child(3){background:#73776a}.mood:nth-child(4){background:#9b806b}.mood:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0007,transparent)}.mood span{position:relative;z-index:1;display:block}.mood strong{font:25px 'Playfair Display';font-weight:500}.mood small{font-size:10px;letter-spacing:1.5px;margin-top:7px}.mood:hover{filter:brightness(1.08)}.products-section{background:var(--paper)}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:0 0 28px;flex-wrap:wrap}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;padding:9px 15px;font-size:11px;color:var(--muted)}.filter.active,.filter:hover{background:var(--dark);border-color:var(--dark);color:white}.search{border:1px solid var(--line);background:white;padding:10px 13px;width:220px;font-size:11px;outline:none}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.product{min-width:0}.product-image{height:270px;background:#eee9e0;position:relative;overflow:hidden;display:grid;place-items:center}.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .5s}.product:hover .product-image img{transform:scale(1.04)}.tag{position:absolute;top:13px;left:13px;background:#fffdfaeb;padding:6px 9px;font-size:9px;letter-spacing:1px}.quick{position:absolute;bottom:12px;left:12px;right:12px;border:0;background:#fffdfaee;padding:11px;font-size:10px;letter-spacing:1.5px;opacity:0;transform:translateY(8px);transition:.2s}.product:hover .quick{opacity:1;transform:none}.product h3{font:19px 'Playfair Display';font-weight:500;margin:15px 0 5px}.desc{font-size:10px;color:var(--muted);letter-spacing:.4px}.price{font-size:12px;margin-top:10px;font-weight:600}.about{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center;background:#e9e2d7}.about-visual{height:360px;background:#d5c8b6;display:grid;place-items:center;overflow:hidden}.about-visual img{width:100%;height:100%;object-fit:cover}.about h2{font:40px 'Playfair Display';font-weight:500}.about p{font-size:13px;line-height:2;color:#6f685f}.footer{background:#292720;color:#eee8dd;padding:48px 7%;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer .logo{font-size:24px}.footer p{font-size:11px;color:#bdb5a8;line-height:1.8}.footer-links{display:flex;gap:22px;align-items:center}.footer a{color:#eee8dd;text-decoration:none;font-size:11px}.overlay{position:fixed;inset:0;background:#0006;z-index:9;opacity:0;pointer-events:none;transition:.25s}.overlay.show{opacity:1;pointer-events:auto}.cart{position:fixed;z-index:10;right:0;top:0;height:100%;width:min(390px,92vw);background:var(--paper);padding:25px;transform:translateX(105%);transition:.3s;display:flex;flex-direction:column}.cart.show{transform:none}.cart-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.cart-head h3{font:25px 'Playfair Display';margin:0}.close{border:0;background:none;font-size:24px}.cart-items{flex:1;overflow:auto;padding:15px 0}.cart-row{display:flex;gap:13px;padding:12px 0;border-bottom:1px solid var(--line)}.cart-row img{width:68px;height:78px;object-fit:cover;background:#eee9e0}.cart-row h4{margin:3px 0 7px;font:16px 'Playfair Display'}.cart-row p{font-size:11px;color:var(--muted);margin:0 0 8px}.remove{border:0;background:none;text-decoration:underline;font-size:10px;color:var(--muted);padding:0}.cart-total{border-top:1px solid var(--line);padding-top:17px}.total-line{display:flex;justify-content:space-between;font-size:13px;margin-bottom:15px}.checkout{width:100%;background:var(--dark);color:white;border:0;padding:15px;font-size:10px;letter-spacing:2px}.empty{text-align:center;color:var(--muted);font-size:12px;padding:35px 0}.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--dark);color:white;padding:12px 20px;font-size:11px;opacity:0;transition:.25s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.hero-copy{padding:65px 9%}.hero-art{min-height:330px}.hero-art:before{height:260px;width:230px;top:35px}.grid{grid-template-columns:repeat(2,1fr)}.moods{grid-template-columns:repeat(2,1fr)}.about{grid-template-columns:1fr}.about-visual{height:280px}.nav{padding:0 5%}.navlinks{gap:15px}}
+@media(max-width:520px){.topbar{font-size:9px}.nav{height:68px}.logo{font-size:22px}.navlinks{gap:12px}.navlinks a{font-size:9px;letter-spacing:.5px}.navright{gap:9px}.section{padding:55px 5%}.grid{gap:17px 11px}.product-image{height:205px}.product h3{font-size:16px}.quick{opacity:1;transform:none;font-size:9px;padding:9px}.mood{height:135px;padding:15px}.mood strong{font-size:21px}.toolbar{align-items:stretch}.search{width:100%}.filters{order:2}.hero h1{font-size:45px}.footer{padding:38px 6%}}
+</style>
+</head>
+<body>
+<div class="topbar">COMPLIMENTARY DELIVERY ON ORDERS OVER ฿1,500</div>
+<nav class="nav">
+  <a href="#home" style="text-decoration:none;color:inherit"><div class="logo">ÉLAN<small>FRAGRANCE STUDIO</small></div></a>
+  <div class="navlinks"><a href="#home">HOME</a><a href="#moods">MOODS</a><a href="#products">PRODUCTS</a></div>
+  <div class="navright"><button class="iconbtn" aria-label="เปิดตะกร้า" onclick="openCart()">♧<span class="count" id="count">0</span></button></div>
+</nav>
+<main>
+<section class="hero" id="home">
+  <div class="hero-copy"><span class="eyebrow">SCENT IS A PERSONAL SIGNATURE</span><h1>Find the scent<br>that feels like you.</h1><p>ค้นพบกลิ่นหอมที่สะท้อนตัวตนและความรู้สึกของคุณในทุกวัน ไม่ว่าจะเป็นวันที่สดใส อ่อนหวาน หรือมั่นใจในแบบของตัวเอง</p><a class="cta" href="#products">DISCOVER THE COLLECTION&nbsp; ↗</a></div>
+  <div class="hero-art"><img src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1200&q=85" alt="ขวดน้ำหอมบนพื้นผิวโทนอุ่น"><span class="hero-note">A little luxury, every day.</span></div>
+</section>
+<section class="section" id="moods">
+  <div class="section-head"><span class="eyebrow">DISCOVER YOUR MOOD</span><h2>Choose by feeling</h2><p>เลือกกลิ่นที่เข้ากับอารมณ์และช่วงเวลาของคุณ</p></div>
+  <div class="moods">
+    <button class="mood" onclick="setFilter('Fresh')"><span><strong>Fresh</strong><small>LIGHT & REFRESHING</small></span></button>
+    <button class="mood" onclick="setFilter('Sweet')"><span><strong>Sweet</strong><small>SOFT & DELICATE</small></span></button>
+    <button class="mood" onclick="setFilter('Confident')"><span><strong>Confident</strong><small>BOLD & ELEGANT</small></span></button>
+    <button class="mood" onclick="setFilter('Romance')"><span><strong>Romance</strong><small>WARM & CHARMING</small></span></button>
+  </div>
+</section>
+<section class="section products-section" id="products">
+  <div class="section-head"><span class="eyebrow">THE SIGNATURE COLLECTION</span><h2>Our fragrances</h2><p>กลิ่นหอมที่คัดสรรมาเพื่อทุกช่วงเวลาของคุณ</p></div>
+  <div class="toolbar"><div class="filters">
+    <button class="filter active" data-filter="All" onclick="setFilter('All')">ALL SCENTS</button>
+    <button class="filter" data-filter="Fresh" onclick="setFilter('Fresh')">FRESH</button>
+    <button class="filter" data-filter="Sweet" onclick="setFilter('Sweet')">SWEET</button>
+    <button class="filter" data-filter="Confident" onclick="setFilter('Confident')">CONFIDENT</button>
+    <button class="filter" data-filter="Romance" onclick="setFilter('Romance')">ROMANCE</button>
+  </div><input class="search" id="search" placeholder="ค้นหาชื่อน้ำหอม..." oninput="renderProducts()"></div>
+  <div class="grid" id="productGrid"></div>
+</section>
+<section class="section about" id="about">
+  <div class="about-visual"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=1000&q=85" alt="น้ำหอมและส่วนผสมจากธรรมชาติ"></div>
+  <div><span class="eyebrow">OUR PHILOSOPHY</span><h2>A scent.<br>A story. You.</h2><p>เราเชื่อว่ากลิ่นหอมเป็นมากกว่าเครื่องประดับ แต่เป็นความทรงจำ ความรู้สึก และเอกลักษณ์ที่บอกเล่าเรื่องราวของคุณ ÉLAN จึงตั้งใจคัดสรรกลิ่นที่เติมเต็มทุกวันให้พิเศษยิ่งขึ้น</p><a class="cta" href="#products">EXPLORE THE SCENTS</a></div>
+</section>
+</main>
+<footer class="footer"><div><div class="logo">ÉLAN<small>FRAGRANCE STUDIO</small></div><p>Find the scent that feels like you.<br>© 2026 ÉLAN Fragrance Studio</p></div><div class="footer-links"><a href="#home">HOME</a><a href="#moods">MOODS</a><a href="#products">SHOP</a><a href="mailto:hello@elanscent.example">CONTACT</a></div></footer>
+<div class="overlay" id="overlay" onclick="closeCart()"></div>
+<aside class="cart" id="cart"><div class="cart-head"><h3>Your bag</h3><button class="close" onclick="closeCart()">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-total"><div class="total-line"><span>Subtotal</span><strong id="total">฿0</strong></div><button class="checkout" onclick="checkout()">CONTINUE TO CHECKOUT</button></div></aside>
+<div class="toast" id="toast">เพิ่มสินค้าลงตะกร้าแล้ว</div>
+<script>
+const products=[
+{id:1,name:'Morning Dew',mood:'Fresh',notes:'Citrus · Green tea · Musk',price:1290,img:'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80',tag:'BESTSELLER'},
+{id:2,name:'Vanilla Muse',mood:'Sweet',notes:'Vanilla · Tonka bean · Amber',price:1450,img:'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=80',tag:'NEW'},
+{id:3,name:'Noir Élégance',mood:'Confident',notes:'Black pepper · Cedarwood · Oud',price:1690,img:'https://images.unsplash.com/photo-1615634260167-c8cd5fcec4f7?auto=format&fit=crop&w=700&q=80',tag:'SIGNATURE'},
+{id:4,name:'Rose Affair',mood:'Romance',notes:'Rose · Peony · Soft musk',price:1390,img:'https://images.unsplash.com/photo-1595425970377-c9703cf48b6d?auto=format&fit=crop&w=700&q=80',tag:''},
+{id:5,name:'Ocean Whisper',mood:'Fresh',notes:'Bergamot · Sea salt · Sage',price:1190,img:'https://images.unsplash.com/photo-1590736969955-71cc94901144?auto=format&fit=crop&w=700&q=80',tag:''},
+{id:6,name:'Peach Blossom',mood:'Sweet',notes:'Peach · Jasmine · White musk',price:1350,img:'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=700&q=80',tag:''},
+{id:7,name:'Velvet Woods',mood:'Confident',notes:'Sandalwood · Vetiver · Amber',price:1790,img:'https://images.unsplash.com/photo-1592945403244-b3fbafd7f539?auto=format&fit=crop&w=700&q=80',tag:''},
+{id:8,name:'Midnight Bloom',mood:'Romance',notes:'Orange blossom · Ylang-ylang · Vanilla',price:1590,img:'https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?auto=format&fit=crop&w=700&q=80',tag:'LIMITED'}
+];
+let active='All',bag=[];
+const money=n=>'฿'+n.toLocaleString('en-US');
+function renderProducts(){
+ const q=document.getElementById('search').value.toLowerCase();
+ const shown=products.filter(p=>(active==='All'||p.mood===active)&&(p.name.toLowerCase().includes(q)||p.notes.toLowerCase().includes(q)));
+ document.getElementById('productGrid').innerHTML=shown.map(p=>`<article class="product"><div class="product-image">${p.tag?`<span class="tag">${p.tag}</span>`:''}<img src="${p.img}" alt="${p.name}" loading="lazy"><button class="quick" onclick="addToBag(${p.id})">ADD TO BAG&nbsp; +</button></div><h3>${p.name}</h3><div class="desc">${p.notes}</div><div class="price">${money(p.price)}</div></article>`).join('')||'<p style="grid-column:1/-1;text-align:center;color:#777;padding:40px">ไม่พบสินค้าที่ค้นหา</p>';
+ document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===active));
+}
+function setFilter(f){active=f;renderProducts();document.getElementById('products').scrollIntoView({behavior:'smooth'});}
+function addToBag(id){const item=bag.find(x=>x.id===id);if(item)item.qty++;else bag.push({id,qty:1});updateBag();showToast();}
+function updateBag(){
+ document.getElementById('count').textContent=bag.reduce((s,x)=>s+x.qty,0);
+ document.getElementById('cartItems').innerHTML=bag.length?bag.map(x=>{const p=products.find(y=>y.id===x.id);return `<div class="cart-row"><img src="${p.img}" alt=""><div style="flex:1"><h4>${p.name}</h4><p>${money(p.price)} · Qty ${x.qty}</p><button class="remove" onclick="removeItem(${p.id})">Remove</button></div></div>`}).join(''):'<div class="empty">Your bag is currently empty.</div>';
+ document.getElementById('total').textContent=money(bag.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0));
+}
+function removeItem(id){bag=bag.filter(x=>x.id!==id);updateBag();}
+function openCart(){document.getElementById('cart').classList.add('show');document.getElementById('overlay').classList.add('show');}
+function closeCart(){document.getElementById('cart').classList.remove('show');document.getElementById('overlay').classList.remove('show');}
+function showToast(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800);}
+function checkout(){alert('นี่เป็นเว็บไซต์ตัวอย่าง ระบบชำระเงินจริงยังไม่ได้เชื่อมต่อ');}
+renderProducts();updateBag();
+</script>
+</body>
+</html>
